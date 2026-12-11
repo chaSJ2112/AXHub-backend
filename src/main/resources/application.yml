@@ -1,15 +1,33 @@
 spring:
+  config:
+    import: optional:file:.env[.properties]
   application:
     name: backend
+  datasource:
+    url: jdbc:postgresql://localhost:5434/axhub
+    username: axhub
+    password: axhub
+  sql:
+    init:
+      mode: always
 
 server:
   port: 8080
 
-anthropic:
+axhub:
   base-url: https://api.anthropic.com
   api-key: ${ANTHROPIC_API_KEY:}
-  model: claude-sonnet-5-5
+  model: claude-haiku-5-5
   max-tokens: 1024
+
+voyage:
+  base-url: https://api.voyageai.com
+  api-key: ${VOYAGE_API_KEY:}
+  model: voyage-4
+  output-dimension: 1024
+
+seed:
+  enabled: true
 
 cors:
   allowed-origins: http://localhost:5173,https://chasj2112.github.io

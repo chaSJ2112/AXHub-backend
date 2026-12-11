@@ -1,0 +1,14 @@
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: axhub
+      POSTGRES_USER: axhub
+      POSTGRES_PASSWORD: axhub
+    ports:
+      - "5434:5432"
+    volumes:
+      - axhub-db-data:/var/lib/postgresql/data
+
+volumes:
+  axhub-db-data:
